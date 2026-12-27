@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temporary &amp; Event Staffing — Business Master Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 72px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #fff;
+      padding: 36px 16px 42px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.16);
+      color: #e0f2fe;
+      letter-spacing: 0.3px;
+    }
+    .print-btn {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: rgba(255,255,255,0.22); }
+
+    .hero h1 { font-size: clamp(24px, 4vw, 35px); line-height: 1.28; margin-bottom: 10px; }
+    .hero p { color: #cbd5e1; font-size: 15px; max-width: 780px; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 13px 15px;
+      backdrop-filter: blur(6px);
+    }
+    .kpi .k-label { font-size: 12px; color: #cbd5e1; }
+    .kpi .k-val { font-size: 17px; font-weight: 700; color: #fff; margin-top: 2px; }
+
+    /* Sticky Tabs */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 248, 252, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { border-color: #93c5fd; color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+    }
+
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+    .box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .box.blue { background: var(--primary-soft); border-color: #bfdbfe; }
+    .box.teal { background: var(--teal-soft); border-color: #99f6e4; }
+    .box.amber { background: var(--amber-soft); border-color: #fde68a; }
+    .box.red { background: var(--red-soft); border-color: #fecaca; }
+    .box.purple { background: var(--purple-soft); border-color: #ddd6fe; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tag.blue { background: #dbeafe; color: var(--primary); }
+    .tag.teal { background: #ccfbf1; color: var(--teal); }
+    .tag.amber { background: #fef3c7; color: var(--amber); }
+    .tag.red { background: #fee2e2; color: var(--red); }
+    .tag.purple { background: #ede9fe; color: var(--purple); }
+
+    ul.clean { list-style: none; margin-top: 8px; }
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #334155;
+    }
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-top: 14px;
+      border-left: 4px solid;
+    }
+    .alert.teal { background: var(--teal-soft); border-color: var(--teal); color: #134e4a; }
+    .alert.amber { background: var(--amber-soft); border-color: var(--amber); color: #78350f; }
+    .alert.blue { background: var(--primary-soft); border-color: var(--primary); color: #1e3a8a; }
+    .alert.red { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--soft); font-weight: 700; }
+
+    .org-root {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+    .org-root small { color: #94a3b8; display: block; margin-top: 4px; font-size: 13px; }
+
+    /* Calculator */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text);
+    }
+    .calc-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .metric { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .metric.blue { background: var(--primary-soft); border-color: #93c5fd; }
+    .metric.teal { background: var(--teal-soft); border-color: #5eead4; }
+    .metric .m-label { font-size: 12.5px; color: var(--muted); }
+    .metric .m-val { font-size: 19px; font-weight: 700; color: var(--text); margin-top: 4px; }
+
+    /* Escalation */
+    .step-row {
+      display: flex; gap: 14px; padding: 14px; border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px; background: #fff; align-items: flex-start;
+    }
+    .step-day {
+      flex: 0 0 96px; text-align: center; font-weight: 700; font-size: 13px;
+      padding: 6px 8px; border-radius: 10px; background: var(--primary-soft); color: var(--primary);
+    }
+    .step-day.warn { background: var(--amber-soft); color: var(--amber); }
+    .step-day.danger { background: var(--red-soft); color: var(--red); }
+
+    .quote-box { background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+    .quote-box p { font-size: 15px; color: #e2e8f0; }
+
+    /* Checklist */
+    .phase-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; cursor: pointer; background: #fff;
+    }
+    .check-item:hover { background: #f8fafc; }
+    .check-item input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--primary); }
+    .check-item.done { background: #f0fdf4; border-color: #bbf7d0; }
+    .check-item.done .check-text { text-decoration: line-through; color: #64748b; }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0 16px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--teal)); transition: width 0.25s ease; }
+
+    .footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 28px; }
+
+    @media print {
+      .nav-wrap, .print-btn { display: none !important; }
+      .section { display: block !important; page-break-inside: avoid; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="badge">MASTER BUSINESS REPORT • TEMPORARY &amp; EVENT STAFFING</div>
+        <button class="print-btn" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+      </div>
+      <h1>แผนแม่บทธุรกิจจัดหาคนทำงานชั่วคราว (Temporary Job &amp; Event Staffing)</h1>
+      <p>รวมพิมพ์เขียวธุรกิจครบวงจรสำหรับการจัดหาทีมงานรายวัน/รายสัปดาห์ (คอนเสิร์ต งานวิ่ง อีเวนต์ งานปีใหม่) และสัญญาระยะสั้น 1–3 เดือน — โครงสร้างกฎหมาย การเงิน จุดคุ้มทุน Cash Flow เทคโนโลยีซื้อใจ 2 ฝั่ง และแผนลงมือทำ 90 วัน</p>
+      <div class="kpi-strip">
+        <div class="kpi"><div class="k-label">รูปแบบนิติบุคคล</div><div class="k-val">บริษัทจำกัด (บจก.)</div></div>
+        <div class="kpi"><div class="k-label">เงินเริ่มธุรกิจ (รวมเงินหมุน)</div><div class="k-val">200,000 – 300,000 ฿</div></div>
+        <div class="kpi"><div class="k-label">จุดคุ้มทุนรายเดือน</div><div class="k-val">~300 Man-days / เดือน</div></div>
+        <div class="kpi"><div class="k-label">กำไรสุทธิมาตรฐาน (Net)</div><div class="k-val">8% – 15% ของยอดขาย</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <div class="container">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="advisors">1. ที่ปรึกษา &amp; องค์กร</button>
+        <button class="tab-btn" data-tab="legal">2. จดบริษัท &amp; กฎหมาย</button>
+        <button class="tab-btn" data-tab="model">3. โมเดล จุดคุ้มทุน &amp; คำนวณ</button>
+        <button class="tab-btn" data-tab="cash">4. Cash Flow &amp; เก็บเงินไว</button>
+        <button class="tab-btn" data-tab="trust">5. เรียกลูกค้า &amp; Tech ซื้อใจ</button>
+        <button class="tab-btn" data-tab="mindset">6. Mindset &amp; แผน 90 วัน</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. ADVISORS & ORG -->
+    <section id="advisors" class="section active">
+      <div class="card">
+        <h2>ที่ปรึกษาที่ต้องนำเข้ามา (ช่วงเริ่มต้นใช้ 3 คนหลักแบบจ้างภายนอก)</h2>
+        <p class="subtitle">ไม่ต้องจ้างประจำตั้งแต่ต้น เพื่อคุมต้นทุนคงที่ให้ต่ำที่สุด</p>
+        <div class="grid-3">
+          <div class="box">
+            <span class="tag red">จำเป็นมาก • คนที่ 1</span>
+            <h3>ทนายกฎหมายแรงงาน &amp; สัญญา</h3>
+            <ul class="clean">
+              <li>แยกสัญญาจัดหางาน vs รับเหมาบริการ (ม.11/1)</li>
+              <li>ร่างสัญญาแม่แบบ B2B (ลูกค้า) และ B2C (คนงาน) + PDPA</li>
+              <li>ตรวจเงื่อนไขทางธุรกิจและข้อตกลงห้ามแข่งขัน (Non-Compete / Non-Solicitation)</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="tag red">จำเป็นมาก • คนที่ 2</span>
+            <h3>บัญชี ภาษี &amp; Payroll</h3>
+            <ul class="clean">
+              <li>จด บจก., VAT 7%, หัก ณ ที่จ่าย 3%</li>
+              <li>ระบบจ่ายค่าแรง, ประกันสังคม ม.33, กองทุนเงินทดแทน</li>
+              <li>ออกแบบ Cash Flow 4 กระเป๋าและการวางบิล</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="tag blue">แนะนำมาก • คนที่ 3</span>
+            <h3>ที่ปรึกษา Event Ops / HR Staffing</h3>
+            <ul class="clean">
+              <li>ตั้ง Rate Card ตลาด และโครงสร้าง Supervisor</li>
+              <li>วางระบบคัดคน &amp; แผนตัวสำรองกันเทงาน (Standby 15%)</li>
+              <li>ตรวจ SOP หน้างานจริง</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="tag teal">เสริม (ไม่มีค่าที่ปรึกษา)</span>
+            <h3>โบรกเกอร์ประกันภัยธุรกิจ</h3>
+            <ul class="clean">
+              <li>ประกันอุบัติเหตุกลุ่มรายวัน (PA รายอีเวนต์)</li>
+              <li>ประกันความรับผิดบุคคลภายนอก (Public Liability)</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="tag purple">เมื่อขยายตัว (เดือนที่ 6+)</span>
+            <h3>ที่ปรึกษา B2B Growth &amp; Tech</h3>
+            <ul class="clean">
+              <li>พัฒนา LINE OA / LIFF เช็คอิน GPS &amp; Portal ลูกค้า</li>
+              <li>ขยายการตลาดเจาะ Agency และ HR องค์กร</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>โครงสร้างองค์กร &amp; ฝ่ายที่คิดโมเดลธุรกิจ</h2>
+        <p class="subtitle"><strong>ใครคิดโมเดลธุรกิจ?</strong> เจ้าของธุรกิจ (MD) ร่วมกับฝ่ายพัฒนาธุรกิจ (BD) โดยให้บัญชีตรวจตัวเลข Margin/Cash Flow และทนายตรวจความเสี่ยงสัญญา</p>
+        <div class="org-root">
+          <strong>ผู้บริหาร / เจ้าของธุรกิจ (MD / Founder)</strong>
+          <small>คิดและปรับโมเดลธุรกิจ • ตั้งราคา &amp; เงื่อนไขมัดจำ • คุม Cash Flow • ปิดดีลลูกค้ารายใหญ่</small>
+        </div>
+        <div class="grid-2">
+          <div class="box">
+            <span class="tag blue">ฝ่ายที่ 1</span>
+            <h3>ฝ่ายขาย &amp; พัฒนาธุรกิจ (Sales / BD)</h3>
+            <ul class="clean">
+              <li>เจาะ Event Organizer, Agency และ HR บริษัท</li>
+              <li>รับ Brief ทำใบเสนอราคา และดูแลให้เกิดการจ้างซ้ำ</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="tag blue">ฝ่ายที่ 2</span>
+            <h3>ฝ่ายฐานคนงาน (Talent Pool / HR)</h3>
+            <ul class="clean">
+              <li>รับสมัคร คัดกรอง สัมภาษณ์ และจัดเกรด (A/B/C/Blacklist)</li>
+              <li>ดูแลกลุ่ม LINE Community และอัปเกรดคนเก่งเป็น Supervisor</li>
+            </ul>
+          </div>
+          <div class="box teal">
+            <span class="tag teal">ฝ่ายที่ 3 • หัวใจความต่าง</span>
+            <h3>ฝ่ายปฏิบัติการหน้างาน (Operations &amp; Supervisor)</h3>
+            <ul class="clean">
+              <li>จัดคิว ยืนยันตัว 24 ชม.+3 ชม. และคุมตัวสำรอง (Standby)</li>
+              <li>คุมเช็คอินหน้างาน แก้ปัญหาเฉพาะหน้า และส่งรายงานหลังจบงาน</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="tag amber">ฝ่ายที่ 4 • Outsource ช่วงแรกได้</span>
+            <h3>การเงิน Payroll &amp; กฎหมาย</h3>
+            <ul class="clean">
+              <li>โอนค่าแรงคนงานให้ตรงเวลาเป๊ะ (1–3 วันหลังจบงาน)</li>
+              <li>วางบิล ทวงหนี้ จัดการภาษี ประกันสังคม และสัญญา</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert blue">
+          <strong>โครงสร้าง Lean ช่วง 0–6 เดือนแรก:</strong> ใช้ทีมจริงแค่ <strong>2–3 คน</strong> (ตัวคุณคุม MD+ขาย+การเงิน + Coordinator/Recruiter 1–2 คน + Supervisor ฟรีแลนซ์รายวันตามงาน + Outsource บัญชีและทนาย)
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>6 ทักษะที่เจ้าของธุรกิจต้องเรียนรู้ด้วยตัวเอง</h2>
+        <div class="grid-3">
+          <div class="box blue"><h3>1. Unit Economics &amp; Cash Flow</h3><p style="font-size:13.5px;color:#334155;">คำนวณต้นทุนแฝง กำไรต่อ Man-day และเงินหมุนช่วงรอเครดิตเทอมให้ขาด</p></div>
+          <div class="box blue"><h3>2. กฎหมายแรงงานเบื้องต้น</h3><p style="font-size:13.5px;color:#334155;">แยกจ้างทำของ สัญญามีกำหนดเวลา เหมาแรงงาน ม.11/1 และจัดหางานให้ออก</p></div>
+          <div class="box"><h3>3. การคุม No-show &amp; Pool</h3><p style="font-size:13.5px;color:#334155;">วิธีจัดเกรดคนงาน ระบบตัวสำรอง และการสร้างแรงจูงใจให้คนเก่งอยู่กับเรา</p></div>
+          <div class="box"><h3>4. การขาย B2B &amp; SLA</h3><p style="font-size:13.5px;color:#334155;">ทำใบเสนอราคา เงื่อนไขมัดจำ OT และการรับประกันเปลี่ยนตัวคน</p></div>
+          <div class="box"><h3>5. การคุมหน้างาน &amp; แก้วิกฤต</h3><p style="font-size:13.5px;color:#334155;">รับมือคนขาดกะทันหัน งานเลื่อน ฝนตก หรือเหตุฉุกเฉินอย่างใจเย็น</p></div>
+          <div class="box"><h3>6. เครื่องมือดิจิทัล</h3><p style="font-size:13.5px;color:#334155;">ใช้ LINE OA, Airtable/Sheets, GPS Check-in และ Bulk Payment ลดงานแอดมิน</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LEGAL -->
+    <section id="legal" class="section">
+      <div class="card">
+        <h2>จดบริษัทแบบไหน? จด หจก. ได้ไหม?</h2>
+        <p class="subtitle">จดเป็น <strong>หจก. ทำได้ตามกฎหมาย</strong> แต่สำหรับธุรกิจนี้ <strong>แนะนำจด “บริษัทจำกัด (บจก.)” ตั้งแต่ต้น</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>หัวข้อ</th><th>บุคคลธรรมดา</th><th>หจก.</th><th>บริษัทจำกัด (บจก.) ✅ แนะนำ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>ความรับผิดหนี้/คดีแรงงาน</strong></td><td>ไม่จำกัด (ลามถึงทรัพย์ส่วนตัว)</td><td>หุ้นส่วนผู้จัดการรับผิดไม่จำกัด</td><td><strong>จำกัดความรับผิด</strong> เท่าทุนที่ยังไม่ชำระ</td></tr>
+              <tr><td><strong>ความน่าเชื่อถือ B2B</strong></td><td>ต่ำ ลูกค้าองค์กรไม่รับ</td><td>ปานกลาง บางบริษัทใหญ่ไม่รับ</td><td><strong>สูงสุด</strong> ผ่านเกณฑ์จัดซื้อองค์กร/มหาชน</td></tr>
+              <tr><td><strong>ภาษี &amp; VAT</strong></td><td>อัตราก้าวหน้าสูงสุด 35%</td><td>นิติบุคคล SME 0–20%</td><td>นิติบุคคล SME 0–20% + จด VAT คล่องตัว</td></tr>
+              <tr><td><strong>ใบอนุญาต &amp; รับพาร์ทเนอร์</strong></td><td>ยาก</td><td>เปลี่ยนหุ้นส่วนยุ่งยาก</td><td><strong>ยืดหยุ่นที่สุด</strong> เพิ่มทุน/รับนักลงทุนง่าย</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert red">
+          <strong>⚠️ ข้อควรระวังด้านสัญญาและ PDPA:</strong> ตรวจสอบข้อตกลงห้ามแข่งขัน (<em>Non-Compete / Non-Solicitation</em>) และจัดเก็บข้อมูลส่วนบุคคลของลูกค้าและบุคลากรตามกฎหมาย PDPA อย่างเคร่งครัดตั้งแต่เริ่มต้น
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2 ประเด็นกฎหมายแรงงานที่ห้ามมองข้าม</h2>
+        <div class="grid-2">
+          <div class="box amber">
+            <span class="tag amber">พ.ร.บ. จัดหางานฯ</span>
+            <h3>ใบอนุญาตจัดหางานในประเทศ vs รับเหมาบริการ</h3>
+            <ul class="clean">
+              <li><strong>นายหน้าจัดหาคน</strong> (ส่งคนให้ลูกค้าจ้างต่อเอง) → <strong>ต้องขอใบอนุญาตจัดหางานในประเทศ</strong> และวางหลักประกัน <strong>100,000 บาท</strong></li>
+              <li><strong>รับจ้างเหมาบริการ / Managed Event</strong> (รับขอบเขตงานมาทำพร้อม Supervisor คุมงานและจ่ายค่าแรงเอง) → ทำเป็นสัญญาจ้างบริการได้ แต่ควรให้ทนายตรวจและสอบถามกรมการจัดหางานยืนยันขอบเขตให้ชัด</li>
+            </ul>
+          </div>
+          <div class="box red">
+            <span class="tag red">พ.ร.บ. คุ้มครองแรงงาน</span>
+            <h3>มาตรา 11/1 และกับดักสัญญาสั้น 1–3 เดือน</h3>
+            <ul class="clean">
+              <li>ส่งคนไปทำงานในกระบวนการผลิต/ธุรกิจหลักของลูกค้า จะเข้าข่าย <strong>ม.11/1</strong> ต้องให้สิทธิประโยชน์และสวัสดิการเป็นธรรมไม่เลือกปฏิบัติ</li>
+              <li>ระวังการต่อสัญญาต่อเนื่องครบ 120 วันอาจเกิดภาระค่าชดเชยเลิกจ้าง หากไม่ได้ทำเป็นสัญญาจ้างโครงการตามข้อยกเว้นกฎหมาย</li>
+              <li>สัญญาสั้น 1–3 เดือนที่รับเงินเดือนต้องดูแลการขึ้นทะเบียนประกันสังคม ม.33 ให้ถูกต้อง</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODEL, BREAK-EVEN & CALCULATOR -->
+    <section id="model" class="section">
+      <div class="card">
+        <h2>โมเดลธุรกิจ 2 สายงาน &amp; ลำดับการเริ่มที่ชนะ</h2>
+        <div class="grid-2">
+          <div class="box teal">
+            <span class="tag teal">สาย A • เริ่มก่อนดีที่สุด</span>
+            <h3>Event &amp; Gig Staffing (รายวัน / รายสัปดาห์)</h3>
+            <ul class="clean">
+              <li>คอนเสิร์ต งานวิ่ง อีเวนต์ งานปีใหม่ (Staff, ลงทะเบียน, Crew, MC/BA)</li>
+              <li><strong>Gross Margin:</strong> 20%–35% (Markup 25%–40%)</li>
+              <li><strong>จุดเด่น:</strong> เก็บ <strong>มัดจำ 50% ก่อนวันงาน</strong> ได้ ลดภาระทุนหมุนเวียนมหาศาล</li>
+            </ul>
+          </div>
+          <div class="box blue">
+            <span class="tag blue">สาย B • ขยายต่อเพื่อรายได้ประจำ</span>
+            <h3>Short-Term Contract (1–3 เดือน)</h3>
+            <ul class="clean">
+              <li>แอดมิน, PC เชียร์ขายเทศกาล, ทีมแพ็คของ, แทนพนักงานลาคลอด</li>
+              <li><strong>Gross Margin:</strong> 12%–20% (Management Fee 15%–25%)</li>
+              <li><strong>ข้อระวัง:</strong> ลูกค้าองค์กรมักขอเครดิต 30–60 วัน ต้องมีเงินหมุน 2 เดือนของยอดค่าแรง</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>จุดคุ้มทุน (Break-even) กำไรจริง และ 5 ความเสี่ยงหลัก</h2>
+        <div class="grid-2">
+          <div class="box blue">
+            <h3>ตัวเลขจุดคุ้มทุน &amp; กำไร (แบบ Lean)</h3>
+            <ul class="clean">
+              <li><strong>Fixed Cost:</strong> ~50,000–60,000 บาท/เดือน (ทีม 1–2 คน + บัญชี + ระบบ)</li>
+              <li><strong>กำไรขั้นต้นเฉลี่ย:</strong> ~200 บาท / Man-day (อีเวนต์) หรือ ~2,000 บาท / คน / เดือน (สัญญาสั้น)</li>
+              <li><strong>จุดคุ้มทุนรายเดือน:</strong> <strong>300 Man-days/เดือน</strong> (เช่น งาน 30 คน × 2 วัน แค่เดือนละ 5 งาน) หรือสัญญาสั้น 30 คน</li>
+              <li><strong>คืนทุนตั้งบริษัท (~1 แสน):</strong> ภายใน <strong>6–12 เดือน</strong></li>
+              <li><strong>กำไรสุทธิ (Net Profit):</strong> <strong>8%–15%</strong> (ยอดขาย 1 ล้าน/เดือน ≈ กำไรสุทธิ 80,000–150,000 บาท)</li>
+            </ul>
+          </div>
+          <div class="box red">
+            <h3>5 ความเสี่ยงใหญ่ &amp; วิธีปิดความเสี่ยง</h3>
+            <ul class="clean">
+              <li><strong>1. เงินสดขาดมือ:</strong> บังคับมัดจำ 50% + เช็คเครดิตลูกค้า + ไม่รับงานใหญ่เกินทุนหมุน</li>
+              <li><strong>2. คนเทงาน (No-show):</strong> ตัวสำรอง 15% + คอนเฟิร์ม 24 ชม./3 ชม. + ระบบเกรด A/B/C</li>
+              <li><strong>3. กฎหมายแรงงาน/ใบอนุญาต:</strong> จด บจก. + ใช้สัญญาที่ทนายตรวจตั้งแต่เคสแรก</li>
+              <li><strong>4. อุบัติเหตุ/ของพังหน้างาน:</strong> ประกัน PA รายวัน + Public Liability + Supervisor คุม 1:15</li>
+              <li><strong>5. ลูกค้าข้ามหัวจ้างคนตรง:</strong> ใส่ Non-solicitation ในสัญญา + ขายงานคุมหน้างานที่ลูกค้าทำเองไม่ได้</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>เครื่องมือจำลองราคา กำไร และเงินสดสำรอง (Interactive)</h2>
+        <div class="calc-grid">
+          <div class="field"><label for="cStaff">จำนวนคนงาน (คน)</label><input id="cStaff" type="number" min="1" value="30" /></div>
+          <div class="field"><label for="cDays">จำนวนวันทำงาน (วัน)</label><input id="cDays" type="number" min="1" value="3" /></div>
+          <div class="field"><label for="cPay">ค่าแรงจ่ายคนงาน / คน / วัน (฿)</label><input id="cPay" type="number" min="100" step="50" value="700" /></div>
+          <div class="field"><label for="cMarkup">บวก Markup (%)</label><input id="cMarkup" type="number" min="5" max="100" value="30" /></div>
+          <div class="field"><label for="cOps">ต้นทุนหน้างาน (Supervisor/PA/น้ำ) (฿)</label><input id="cOps" type="number" min="0" step="500" value="6000" /></div>
+          <div class="field"><label for="cDeposit">มัดจำก่อนวันงาน (%)</label><input id="cDeposit" type="number" min="0" max="100" value="50" /></div>
+        </div>
+        <div class="calc-result">
+          <div class="metric"><div class="m-label">ต้นทุนค่าแรง + หน้างานรวม</div><div class="m-val" id="outCost">-</div></div>
+          <div class="metric blue"><div class="m-label">ราคาเสนอขาย (ก่อน VAT 7%)</div><div class="m-val" id="outPrice">-</div></div>
+          <div class="metric teal"><div class="m-label">กำไรขั้นต้น (Gross Profit)</div><div class="m-val" id="outProfit">-</div></div>
+          <div class="metric"><div class="m-label">เงินสดต้องสำรองเพิ่ม (หลังหักมัดจำ)</div><div class="m-val" id="outCashNeed">-</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CASH FLOW & COLLECTION -->
+    <section id="cash" class="section">
+      <div class="card">
+        <h2>โครงสร้าง Cash Flow 4 กระเป๋า &amp; แหล่งเงินหมุนเวียน</h2>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="box teal">
+            <span class="tag teal">แยกบัญชี 4 กระเป๋า (ห้ามปนกัน)</span>
+            <ul class="clean">
+              <li><strong>1. Operating:</strong> รับเงินมัดจำและยอดโอนจากลูกค้าทั้งหมด</li>
+              <li><strong>2. Payroll Escrow (ห้ามแตะ!):</strong> กันค่าแรงคนงาน+ประกันสังคมแยกทันทีที่เงินเข้า</li>
+              <li><strong>3. Tax Vault:</strong> กัน VAT 7% และภาษีนิติบุคคลแยกไว้ทุกบิล</li>
+              <li><strong>4. Reserve &amp; Profit:</strong> สะสมจนครอบคลุม Fixed Cost 3–6 เดือน</li>
+            </ul>
+          </div>
+          <div class="box blue">
+            <span class="tag blue">5 แหล่งเงินสดหมุนเวียน</span>
+            <ul class="clean">
+              <li><strong>มัดจำลูกค้า 50%–60%:</strong> ครอบคลุมค่าแรงส่วนใหญ่โดยไม่มีดอกเบี้ย</li>
+              <li><strong>Early Pay Discount:</strong> ลด 2% ถ้าลูกค้าจ่ายภายใน 7 วัน</li>
+              <li><strong>Factoring (ขายลดใบแจ้งหนี้):</strong> เบิกเงินสด 70%–80% จาก PO/บิลองค์กรใหญ่</li>
+              <li><strong>Silent Partner รายโปรเจกต์:</strong> ร่วมทุนเงินหมุนแบ่งกำไรรายจ๊อบ</li>
+              <li><strong>Snowball กำไร:</strong> 6 เดือนแรกเก็บกำไรทั้งหมดทบเป็นทุนหมุน</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert amber">
+          <strong>กฎเหล็ก 2 ข้อ:</strong> (1) ทำตาราง Rolling Cash Flow ล่วงหน้า 8 สัปดาห์ก่อนรับงานใหญ่ทุกครั้ง (2) จำกัดยอดค้างจ่ายของลูกค้า 1 รายไม่ให้เกิน <strong>30%–40%</strong> ของเงินสดหมุนเวียนทั้งหมด
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>มาตรการเร่ง Cash &amp; จัดการลูกค้าเหนียวหนี้ (Escalation Ladder)</h2>
+        <p class="subtitle">ปิดช่องโหว่ตั้งแต่ก่อนเริ่มงาน: เช็คงบลูกค้าผ่าน <strong>DBD DataWarehouse+</strong> + วางบิลภายใน 24 ชม. พร้อม <strong>E-Sign Timesheet</strong> และเอกสารครบ 100%</p>
+        <div class="step-row">
+          <div class="step-day">ก่อนครบ 3 วัน<br/>(D-3)</div>
+          <div><strong>แจ้งเตือนล่วงหน้าแบบสุภาพ</strong><p style="font-size:14px;color:#475569;">ส่งใบแจ้งหนี้และเลขบัญชีซ้ำเพื่อกันตกหล่นรอบโอนของฝ่ายบัญชีลูกค้า</p></div>
+        </div>
+        <div class="step-row">
+          <div class="step-day warn">เลยกำหนด<br/>1–7 วัน</div>
+          <div><strong>โทรตรงหาฝ่ายบัญชี/จัดซื้อเพื่อล็อก “วันที่โอนแน่นอน”</strong><p style="font-size:14px;color:#475569;">อย่าแชทอย่างเดียว — โทรขอวันที่โอนชัดเจนแล้วส่งอีเมลสรุปคำยืนยันเป็นหลักฐาน</p></div>
+        </div>
+        <div class="step-row">
+          <div class="step-day warn">เลยกำหนด<br/>15 วัน</div>
+          <div><strong>ระงับเครดิตทันที (Credit Hold) + แจ้งดอกเบี้ยผิดนัด</strong><p style="font-size:14px;color:#475569;">หยุดส่งคนงานในโปรเจกต์ใหม่ทันที (ห้ามรับงานใหม่หวังเอาเงินมาโปะเก่า) และยกระดับคุยตรงกับผู้บริหารลูกค้า</p></div>
+        </div>
+        <div class="step-row">
+          <div class="step-day danger">เลยกำหนด<br/>30 วัน+</div>
+          <div><strong>ออกหนังสือทวงถามโดยทนาย (Legal Notice Letter)</strong><p style="font-size:14px;color:#475569;">ส่งหนังสือบอกกล่าวทวงถามพร้อมสัญญาและ Timesheet — ลูกค้าเหนียวหนี้ส่วนใหญ่จะรีบชำระเพื่อรักษาเครดิต</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CLIENT ACQUISITION & TRUST TECH -->
+    <section id="trust" class="section">
+      <div class="card">
+        <h2>แผนเรียกลูกค้า (เปลี่ยน Staff Pool แข็งแรงให้เป็นแม่เหล็ก)</h2>
+        <div class="grid-2">
+          <div class="box blue">
+            <h3>1. เข้าทาง “ทีมสำรอง (Backup Supplier)”</h3>
+            <p style="font-size:14px;color:#334155;">เสนอตัวเป็นทีมเสริมเวลางานชน/งานด่วนของออร์แกไนเซอร์ เมื่อเจ้าเดิมพลาดแล้วเราเสียบแทนได้เนียน งานหน้าจะขยับเป็นเจ้าหลักเอง</p>
+          </div>
+          <div class="box teal">
+            <h3>2. ขายด้วย “ระบบตรวจสอบได้” ไม่ใช่แค่ใบราคา</h3>
+            <p style="font-size:14px;color:#334155;">โชว์ Live Check-in Dashboard, รายชื่อคนคัดเกรด, แผนตัวสำรอง 15% และประกัน PA รายวัน ให้ลูกค้าเห็นความต่างจากเจ้าที่ใช้แค่กรุ๊ป LINE</p>
+          </div>
+          <div class="box">
+            <h3>3. เจาะ 3 กลุ่มลูกค้าที่เรียกใช้ซ้ำทั้งปี</h3>
+            <p style="font-size:14px;color:#334155;">(1) Event Organizer &amp; Agency ขนาดกลาง (2) ผู้จัดงานวิ่ง/คอนเสิร์ต/แฟร์ประจำปี (3) HR/Marketing ของแบรนด์และห้างฯ</p>
+          </div>
+          <div class="box amber">
+            <h3>4. ส่ง Post-Event Report ภายใน 24 ชม.</h3>
+            <p style="font-size:14px;color:#334155;">สรุปอัตราการมาครบ 100%, เวลาเข้า-ออกจริง, ภาพทีมงานเรียบร้อยใน 1 หน้า — ลูกค้านำไปส่งเจ้านายต่อง่ายและบอกต่อเอง</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>เทคโนโลยีสร้างความไว้วางใจ &amp; ซื้อใจทั้ง 2 ฝั่ง (Trust Tech Stack)</h2>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="box blue">
+            <span class="tag blue">ฝั่ง “ลูกค้า”</span>
+            <ul class="clean">
+              <li><strong>Live Attendance &amp; GPS Check-in:</strong> ลูกค้าเปิดดู Dashboard ได้ก่อนงาน 30 นาทีว่าคนมาครบกี่คน</li>
+              <li><strong>Verified Roster Card (ล่วงหน้า 24 ชม.):</strong> รูปถ่าย ตำแหน่ง เกรดประสบการณ์ สถานะประกัน PA (ตาม PDPA)</li>
+              <li><strong>E-Sign Timesheet หน้างาน:</strong> เซ็นรับรองเวลาบนมือถือทันที ใช้เป็นหลักฐานวางบิล</li>
+            </ul>
+          </div>
+          <div class="box teal">
+            <span class="tag teal">ฝั่ง “Staff Pool”</span>
+            <ul class="clean">
+              <li><strong>LINE OA Staff Hub:</strong> สมัครงาน ดูบรีฟ เช็คอิน GPS และดูรายได้ใน LINE เดียว ไม่ต้องโหลดแอป</li>
+              <li><strong>Fast-Pay + E-Slip อัตโนมัติ:</strong> โอนผ่าน Bulk Payment ธนาคารภายใน 24–72 ชม. พร้อมแจ้งสลิปเข้า LINE</li>
+              <li><strong>Staff Tier (Bronze → Gold → Supervisor):</strong> คนมาครบไม่เทงานได้สิทธิ์จองงานเรทดีก่อนและโตเป็น Supervisor</li>
+            </ul>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ระบบ</th><th>ช่วงเริ่มต้น (งบ 0–3,000 ฿/เดือน)</th><th>ช่วงขยายตัว (ยอดขาย 1M+/เดือน)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ฐานข้อมูล &amp; Rating</strong></td><td>Airtable / Google Sheets + AppSheet</td><td>Custom Staffing CRM / Web Portal</td></tr>
+              <tr><td><strong>สื่อสาร &amp; รับสมัคร</strong></td><td>LINE OA + Rich Menu + Tally/Google Form</td><td>LINE LIFF จองกะงานอัตโนมัติ</td></tr>
+              <tr><td><strong>เช็คอิน &amp; Dashboard</strong></td><td>LINE LIFF / Jarviz / ByteHR + Looker Studio</td><td>Client Portal ดูสถานะ &amp; โหลดบิลเอง</td></tr>
+              <tr><td><strong>จ่ายเงิน &amp; บัญชี</strong></td><td>Bulk Transfer ธนาคาร + FlowAccount/Peak</td><td>Auto Payroll + E-Tax Invoice</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MINDSET & 90-DAY ROADMAP -->
+    <section id="mindset" class="section">
+      <div class="card">
+        <h2>6 Mindset ของผู้บริหารธุรกิจจัดหาคนทำงานชั่วคราว</h2>
+        <div class="quote-box">
+          <p>“ธุรกิจนี้คือ <strong>ธุรกิจบริหารความเชื่อใจภายใต้แรงกดดันเวลา</strong> — คุณยืนอยู่ตรงกลางระหว่าง <em>ลูกค้าที่กลัวหน้างานพัง</em> กับ <em>คนงานที่กลัวโดนโกงค่าแรง</em> ใครทำให้ทั้งสองฝั่งอุ่นใจได้ คนนั้นชนะตลาด”</p>
+        </div>
+        <div class="grid-3">
+          <div class="box teal"><h3>1. Staff First = Client Happy</h3><p style="font-size:13.5px;color:#334155;">ให้เกียรติคนงานและจ่ายเงินตรงเวลาเป๊ะ 100% เขาจะดูแลลูกค้าแทนคุณเอง</p></div>
+          <div class="box blue"><h3>2. บริหารด้วยแผนสำรอง</h3><p style="font-size:13.5px;color:#334155;">อย่าหวังว่าคนจะมาครบ ให้เตรียมตัวสำรอง 15% และแผน B ไว้ทุกงาน</p></div>
+          <div class="box amber"><h3>3. วินัยการเงินมาก่อนอีโก้</h3><p style="font-size:13.5px;color:#334155;">กล้าปฏิเสธงานกดราคาหรืองานเครดิตยาวเกินกำลังเงินหมุน</p></div>
+          <div class="box purple"><h3>4. ลงหน้างานจริงก่อน</h3><p style="font-size:13.5px;color:#334155;">5–10 งานแรกลงคุมเองเพื่อเก็บปัญหาจริงมาถอดเป็น SOP ให้ทีมทำแทน</p></div>
+          <div class="box red"><h3>5. นิ่งในวิกฤต เด็ดขาดกับมาตรฐาน</h3><p style="font-size:13.5px;color:#334155;">หน้างานแก้ปัญหาอย่างใจเย็น หลังจบงานคัดคนเทงานออกเด็ดขาด</p></div>
+          <div class="box blue"><h3>6. สร้างสินทรัพย์ระยะยาว</h3><p style="font-size:13.5px;color:#334155;">ทุกงานต้องทิ้งฐานคนเกรด A + Supervisor + ลูกค้าประจำไว้ในบริษัท</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="phase-head">
+          <div>
+            <h2>แผนปฏิบัติการ 90 วันแรก (Interactive Checklist)</h2>
+            <p class="subtitle" style="margin-bottom:0;">ติ๊กเช็คเพื่อติดตามความคืบหน้า (บันทึกอัตโนมัติในเบราว์เซอร์)</p>
+          </div>
+          <div style="font-weight:700;color:var(--primary);font-size:15px;" id="progressText">0%</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="box" style="margin-bottom:12px;">
+          <h3 style="margin-bottom:8px;">เฟส 1 (สัปดาห์ 1–2): เคาะโฟกัส ตัวเลข และเช็คความเสี่ยงเดิม</h3>
+          <label class="check-item"><input type="checkbox" data-id="m1" /><span class="check-text">เลือก Niche ตลาดนำร่อง (แนะนำ: Event / งานวิ่ง / คอนเสิร์ต) และกำหนดกลุ่มลูกค้าเป้าหมายชุดแรก</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m2" /><span class="check-text">กำหนดงบตั้งไข่ + เงินทุนหมุนเวียน (แนะนำเริ่มต้น 200,000–300,000 บาทสำหรับสายอีเวนต์)</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m3" /><span class="check-text">ทำ Rate Card เบื้องต้น แยก Pay Rate / Bill Rate / เงื่อนไขมัดจำ 50%</span></label>
+        </div>
+
+        <div class="box" style="margin-bottom:12px;">
+          <h3 style="margin-bottom:8px;">เฟส 2 (สัปดาห์ 3–4): จดบริษัท &amp; วางเกราะกฎหมาย-การเงิน</h3>
+          <label class="check-item"><input type="checkbox" data-id="m4" /><span class="check-text">นัดคุยทนายแรงงาน + สำนักงานบัญชีสาย Outsource/Event</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m5" /><span class="check-text">จด <strong>บริษัทจำกัด (บจก.)</strong> + เปิดบัญชีแยกกระเป๋า Cash Flow + สมัคร Bulk Payment ธนาคาร</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m6" /><span class="check-text">เช็คขอบเขตกับกรมการจัดหางาน และร่างสัญญาแม่แบบ B2B (มี Non-solicitation/ดอกเบี้ยผิดนัด) + B2C (PDPA)</span></label>
+        </div>
+
+        <div class="box" style="margin-bottom:12px;">
+          <h3 style="margin-bottom:8px;">เฟส 3 (สัปดาห์ 5–8): ปั้น Staff Pool &amp; ระบบ Trust Tech</h3>
+          <label class="check-item"><input type="checkbox" data-id="m7" /><span class="check-text">สร้าง LINE OA Staff Hub + ฐานข้อมูล Airtable/Sheets สะสมคนงานคัดกรองชุดแรก 100–300 คน</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m8" /><span class="check-text">วางระบบ GPS Check-in + E-Sign Timesheet + โบรกเกอร์ประกัน PA รายวัน + SOP ตัวสำรอง 15%</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m9" /><span class="check-text">ทำ Company Profile 1 ชุด พร้อมเดโมหน้า Dashboard สำหรับพรีเซนต์ลูกค้า</span></label>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-bottom:8px;">เฟส 4 (สัปดาห์ 9–12): ปิดลูกค้านำร่อง &amp; สร้างชื่อ</h3>
+          <label class="check-item"><input type="checkbox" data-id="m10" /><span class="check-text">เข้าหาคอนเนกชันและลิสต์ Organizer/Agency 50 ราย เสนอตัวเป็น Backup Supplier</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m11" /><span class="check-text">รับงานนำร่อง 3–5 งานแรก (10–30 คน) ลงคุมหน้างานเอง และส่ง Post-Event Report ภายใน 24 ชม.</span></label>
+          <label class="check-item"><input type="checkbox" data-id="m12" /><span class="check-text">โอนค่าแรงทีมงานตรงเวลา 100% (24–72 ชม.) วางบิลทันที และเก็บรีวิวต่อยอดสู่สัญญาสั้น 1–3 เดือน</span></label>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Temporary &amp; Event Staffing Master Plan • จัดทำโดย manager</div>
+  </main>
+
+  <script>
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Calculator
+    const fmt = n => Math.round(n).toLocaleString('th-TH') + ' บาท';
+    ['cStaff','cDays','cPay','cMarkup','cOps','cDeposit'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calc);
+    });
+    function calc() {
+      const staff = Math.max(0, Number(document.getElementById('cStaff').value) || 0);
+      const days = Math.max(0, Number(document.getElementById('cDays').value) || 0);
+      const pay = Math.max(0, Number(document.getElementById('cPay').value) || 0);
+      const markup = Math.max(0, Number(document.getElementById('cMarkup').value) || 0);
+      const ops = Math.max(0, Number(document.getElementById('cOps').value) || 0);
+      const depPct = Math.min(100, Math.max(0, Number(document.getElementById('cDeposit').value) || 0));
+
+      const wage = staff * days * pay;
+      const cost = wage + ops;
+      const price = wage * (1 + markup / 100) + ops;
+      const profit = price - cost;
+      const margin = price > 0 ? ((profit / price) * 100).toFixed(1) : '0.0';
+      const cashNeed = Math.max(0, cost - price * (depPct / 100));
+
+      document.getElementById('outCost').textContent = fmt(cost);
+      document.getElementById('outPrice').textContent = fmt(price);
+      document.getElementById('outProfit').textContent = `${fmt(profit)} (${margin}%)`;
+      document.getElementById('outCashNeed').textContent = cashNeed === 0 ? '0 บาท (มัดจำครอบคลุมแล้ว)' : fmt(cashNeed);
+    }
+    calc();
+
+    // Checklist
+    const KEY = 'temp_staffing_master_checks_v1';
+    const cbs = document.querySelectorAll('input[type="checkbox"][data-id]');
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    function syncProgress() {
+      let done = 0;
+      cbs.forEach(cb => {
+        const row = cb.closest('.check-item');
+        if (cb.checked) { done++; row.classList.add('done'); }
+        else { row.classList.remove('done'); }
+      });
+      const pct = Math.round((done / cbs.length) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done}/${cbs.length} ข้อ (${pct}%)`;
+    }
+    cbs.forEach(cb => {
+      if (saved[cb.dataset.id]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        saved[cb.dataset.id] = cb.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        syncProgress();
+      });
+    });
+    syncProgress();
+  </script>
+</body>
+</html>
